@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Salaires & Privilèges — Membres du Gouvernement (France)</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4;
+      --glass: rgba(255,255,255,0.03);
+      --white:#f8fafc;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071022 0%, #07162a 100%);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .container{width:100%;max-width:1100px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 6px 24px rgba(2,6,23,0.6);}
+
+    .table-wrap{overflow:auto;border-radius:10px;margin-top:12px}
+    table{width:100%;border-collapse:collapse;min-width:860px}
+    thead th{position:sticky;top:0;background:linear-gradient(180deg,#07192b,#07122a);text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:1px solid rgba(255,255,255,0.04)}
+    tbody tr{border-bottom:1px solid rgba(255,255,255,0.03)}
+    tbody tr:hover{background:linear-gradient(90deg, rgba(6,182,212,0.03), rgba(255,255,255,0.01))}
+    td{padding:14px;color:var(--white);vertical-align:top;font-size:14px}
+    td.small{font-size:13px;color:var(--muted)}
+
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;background:var(--glass);color:var(--muted)}
+    .badge.warn{background:rgba(249,115,22,0.12);color:#ffb37b}
+    .badge.ok{background:rgba(34,197,94,0.08);color:#9ef3b0}
+
+    /* Bloc 49.3 */
+    .bloc-493{margin:20px 0;display:flex;align-items:center;justify-content:center;}
+    .bloc-493 .number{background:linear-gradient(135deg,var(--accent),#22d3ee);color:#042027;font-size:28px;font-weight:700;border-radius:16px;padding:20px 32px;box-shadow:0 8px 30px rgba(6,182,212,0.3);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+
+    .stop-logo {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:14px;
+      font-weight:600;
+      color:#ef4444;
+    }
+
+    .stop-logo::before {
+      content:"";
+      display:inline-block;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#ef4444;
+      position:relative;
+    }
+
+    .stop-logo::after {
+      content:"";
+      position:relative;
+      left:-20px;
+      width:12px;
+      height:3px;
+      background:#fff;
+      transform:rotate(-45deg);
+      display:inline-block;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      thead th:nth-child(3), td:nth-child(3), thead th:nth-child(4), td:nth-child(4){display:none}
+    }
+
+    /* Search + controls */
+    .controls{display:flex;gap:8px;align-items:center}
+    input[type=search]{background:transparent;border:1px solid rgba(255,255,255,0.05);padding:8px 10px;border-radius:8px;color:var(--white);outline:none;width:220px}
+    button{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;color:#042027;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Salaires, privilèges & casier judiciaire — Membres du gouvernement</h1>
+        <p class="lead">Tableau synthétique pour page HTML. Données indicatives (France, 2024–2025).</p>
+      </div>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Rechercher (poste, nom, casier...)" aria-label="Recherche">
+        <button id="clear">Effacer</button>
+      </div>
+    </header>
+
+    <div class="bloc-493">
+      <div class="number">
+        49.3 utilisé : 23 fois
+        <span class="stop-logo">STOP AUX ABUS</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table aria-label="Tableau salaires et casier judiciaire">
+          <thead>
+            <tr>
+              <th>Statut / Poste</th>
+              <th>Rémunération brute (mensuelle)</th>
+              <th>Avantages / Privilèges</th>
+              <th>Casier judiciaire / Affaires</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr>
+              <td><strong>Président de la République (actuel)</strong></td>
+              <td class="small">~ 16 039 € brut</td>
+              <td class="small">Résidence officielle, voiture avec chauffeur, protection rapprochée, personnel.</td>
+              <td class="small"><span class="badge ok">Aucun casier connu</span></td>
+            </tr>
+
+            <tr>
+              <td><strong>Premier ministre (actuel)</strong></td>
+              <td class="small">~ 16 039 € brut</td>
+              <td class="small">Logement à Matignon, voiture, personnel.</td>
+              <td class="small"><span class="badge ok">Aucun casier connu</span></td>
+            </tr>
+
+            <tr>
+              <td><strong>Ministre / Ministre délégué (ex. moyenne)</strong></td>
+              <td class="small">~ 10 692 € brut</td>
+              <td class="small">Logement, voiture, frais de représentation (jusqu'à 150 000 €/an).</td>
+              <td class="small"><span class="badge warn">Exemples: Rachida Dati, Éric Dupond-Moretti (affaires en cours)</span></td>
+            </tr>
+
+            <tr>
+              <td><strong>Secrétaire d'État (ex. moyenne)</strong></td>
+              <td class="small">~ 10 157 € brut</td>
+              <td class="small">Avantages similaires aux ministres; plafond de représentation inférieur.</td>
+              <td class="small"><span class="badge ok">Aucun casier connu</span></td>
+            </tr>
+
+            <tr>
+              <td><strong>Ancien président (retraites / dotations)</strong></td>
+              <td class="small">~ 6 000 € brut (retraite), + avantages si Conseil constitutionnel</td>
+              <td class="small">Appartements de fonction, protection, collaborateurs, voiture; dotation mensuelle.</td>
+              <td class="small"><span class="badge warn">Nicolas Sarkozy — condamnation pour corruption / trafic d'influence (affaire Bismuth)</span></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <footer>
+        Données indicatives — basées sur sources publiques (médias et textes officiels). Présomption d'innocence pour les personnes mises en examen.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Recherche basique
+    const q=document.getElementById('q');
+    const tbody=document.getElementById('tbody');
+    const clear=document.getElementById('clear');
+
+    q.addEventListener('input', ()=>{
+      const v=q.value.trim().toLowerCase();
+      for(const tr of tbody.querySelectorAll('tr')){
+        tr.style.display = (v==='') ? '' : (tr.textContent.toLowerCase().includes(v) ? '' : 'none');
+      }
+    });
+    clear.addEventListener('click', ()=>{q.value=''; q.dispatchEvent(new Event('input'))});
+  </script>
+</body>
+</html>
